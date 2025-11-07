@@ -1,0 +1,45 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<div style="text-align: center; margin: 0% 10% 0% 10%;" class="mb-4 mt-4">
+  <!-- about page content header -->
+  <h1>Text Enhancer ✨</h1>
+  <p>Learn more about this local LLM-powered text enhancement tool.</p>
+  <hr>
+
+</div>
+<div class="container">
+  <div class="card">
+    <div class="card-body">
+      <div class="container text-center">
+        <p1>A tool that uses Ollama's LLMs to enhance your text, and even generate emails, <b>all locally!</b><br><br>
+          I've always found myself relying on public tools like Grammarly, Quillbot, or even ChatGPT to check and polish my writing. <br>But I really needed a way to do this <b>quickly, privately, and without an internet connection.</b><br><br>
+          So, I built this simple Express.js application as a personal experiment! It makes API requests to <b>Ollama</b> running right on your machine. <br>It grew from a simple <b>text enhancer</b> to a tool that can even write professional, context-aware emails!<br><br>
+          It became a functional and fun little tool.<br><br><br>
+        </p1>
+        <div class="row">
+          <div class="col">
+            <h3>🌟 Key Features</h3>
+            <ul>
+              <li><b>Everything is Local</b>: No internet connection required! Your text never leaves your machine—privacy go brrr.</li>
+              <li><a href="/" target="_self"><b>Text Enhancer</b></a>: Correct grammar, improve phrasing, and even change the tone of your text.</li>
+              <li><a href="/email" target="_self"><b>Email Writer</b></a>: Write professional, context-aware emails using natural input. You can set the tone, urgency, and length.</li>
+              <li><b>Lightweight & Eco-friendlier</b>: No need to run massive cloud models for simple grammar fixes. This uses local models like gemma3:4b.</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3>🛠️ Technologies Used</h3>
+            <p1><i>"An idiot admires complexity; a genius admires simplicity."</i> - Terry A. Davis<br><br>
+                This project is a simple <b>Express.js</b> application making API calls to your <b>Ollama Server</b>.<br><br>
+                No complex frameworks, no heavy libraries, just pure <b>HTML</b>, <b>CSS</b>, embedded <b>JavaScript</b>, and <b>Bootstrap</b> to keep things dynamic and fast.
+            </p1>
+          </div>
+        </div>
+        <h2><br>GitHub Repository</h2>
+        <p1>Feel free to check out the source code on <a href="https://github.com/CuzImAzizx/text-enhancer" target="_blank">GitHub</a>!</p1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

@@ -70,7 +70,7 @@ app.get("/", (req, res) => {
 
 
 app.get("/about", (req, res) => {
-    res.send("TODO: Implement about page")
+    res.render("about.ejs")
 })
 
 app.get("/email", (req, res) => {
