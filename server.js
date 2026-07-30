@@ -155,7 +155,7 @@ app.post("/api/enhanceText", async (req, res) => {
     // A lot of checking here before making the actual fetch
 
     // Validate request
-    const { model, mode, text } = req.body
+    const { model, mode, text, think } = req.body; 
 
     // model validation
     // make sure it's within models.length
@@ -181,7 +181,8 @@ app.post("/api/enhanceText", async (req, res) => {
             prompt: prompt,
             stream: false,
             keep_alive: keepAlive,
-            think: false,
+            // think: think, 
+            think: false, 
             options: {
                 temperature: 0.3
             }
@@ -192,7 +193,16 @@ app.post("/api/enhanceText", async (req, res) => {
 
     enhancedTextInsert(text, modeTitle[mode],  models[model], data.response)
 
-    res.json({ result: data.response });
+
+let response = data.response.replace(
+    /<think>[\s\S]*?<\/think>\s*/i,
+    ""
+).trim();
+
+
+res.json({ result: response });
+
+
 })
 
 const emailTones = [

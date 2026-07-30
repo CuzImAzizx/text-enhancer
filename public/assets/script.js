@@ -3,6 +3,7 @@ async function enhanceText() {
     const text = document.getElementById("before").value
     const model = document.getElementById("model").value
     const mode = document.getElementById("mode").value
+    // const think = document.getElementById("think").checked;
 
 
     if(text == ""){
@@ -26,12 +27,13 @@ async function enhanceText() {
             body: JSON.stringify({
                 "model": model,
                 "mode": mode,
-                "text": text
+                "text": text,
+                // "think": think
             })
         });
         const obj = await response.json()
 
-        document.getElementById("after").value = obj.result
+        document.getElementById("after").innerText = obj.result
 
         const text1 = text
         const text2 = obj.result;
@@ -171,36 +173,26 @@ function removeAllChildNodes(parent) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Your existing code for button listeners etc. can go here.
     const showDiff = document.getElementById('showDiff');
-    showDiff.addEventListener('change', updateUIShowDiff);
-
-
-    // Get references to the radio buttons and the new wrapper div
+    if (showDiff) {
+        showDiff.addEventListener('change', updateUIShowDiff);
+    }
     const newEmailRadio = document.getElementById('newEmail');
     const emailReplyRadio = document.getElementById('emailReply');
     const emailHistoryWrapper = document.getElementById('emailHistoryWrapper');
-
-    // Function to show or hide the email history textarea
-    function toggleEmailHistoryVisibility() {
-        if (emailReplyRadio.checked) {
-            // If "Reply to an email/s" is checked, show the wrapper
-            emailHistoryWrapper.style.display = 'block';
-        } else {
-            // Otherwise (if "New Email" is checked), hide the wrapper
-            emailHistoryWrapper.style.display = 'none';
-            document.getElementById("emailHistory").value = "";
+    if (newEmailRadio && emailReplyRadio && emailHistoryWrapper) {
+        function toggleEmailHistoryVisibility() {
+            if (emailReplyRadio.checked) {
+                emailHistoryWrapper.style.display = 'block';
+            } else {
+                emailHistoryWrapper.style.display = 'none';
+                document.getElementById("emailHistory").value = "";
+            }
         }
+        newEmailRadio.addEventListener('change', toggleEmailHistoryVisibility);
+        emailReplyRadio.addEventListener('change', toggleEmailHistoryVisibility);
+        toggleEmailHistoryVisibility();
     }
-
-    // Add event listeners to both radio buttons
-    // When their state changes, call our toggle function
-    newEmailRadio.addEventListener('change', toggleEmailHistoryVisibility);
-    emailReplyRadio.addEventListener('change', toggleEmailHistoryVisibility);
-
-    // Call the function once when the page loads
-    // This ensures the correct initial state based on which radio is checked by default
-    toggleEmailHistoryVisibility();
 });
 
 function showToast(message) {
